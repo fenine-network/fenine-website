@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none" width="100%" height="100%">
+  <!-- ================= STYLES FOR ANIMATION ================= -->
+  <style>
+    @keyframes flow {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flow-reverse {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 20; }
+    }
+    .stream {
+      animation: flow 1s linear infinite;
+    }
+    .stream-reverse {
+      animation: flow-reverse 1s linear infinite;
+    }
+    .blink {
+      animation: blinker 1.5s step-start infinite;
+    }
+    @keyframes blinker {
+      50% { opacity: 0; }
+    }
+    .pulse {
+      animation: pulsing 2s infinite ease-in-out;
+    }
+    @keyframes pulsing {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+  </style>
+
+  <!-- ================= DEFINITIONS ================= -->
+  <defs>
+    <!-- Glow Effects -->
+    <filter id="glow-primary" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-sidebar" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Terminal Dot Grid Pattern -->
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#334155" opacity="0.3">
+        <!-- Subtle background pulse -->
+        <animate attributeName="opacity" values="0.2;0.4;0.2" dur="4s" repeatCount="indefinite" />
+      </circle>
+    </pattern>
+
+    <!-- Arrowheads -->
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--primary, #8E3B20)" />
+    </marker>
+    <marker id="arrow-sidebar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--sidebar-primary, #C79633)" />
+    </marker>
+
+    <!-- Paths for AnimateMotion (Hidden guides) -->
+    <path id="route-prop" d="M 500 100 V 240" />
+    <path id="route-tl" d="M 300 150 H 350 V 350 H 405" />
+    <path id="route-tr" d="M 700 150 H 650 V 350 H 595" />
+    <path id="route-bl" d="M 300 550 H 350 V 350 H 405" />
+    <path id="route-br" d="M 700 550 H 650 V 350 H 595" />
+  </defs>
+
+  <!-- ================= BACKGROUND ================= -->
+  <rect width="100%" height="100%" fill="url(#dot-grid)" />
+
+  <!-- ================= TERMINAL UI FRAMING ================= -->
+  <g stroke="#334155" stroke-width="2" fill="none">
+    <path d="M 20 50 L 20 20 L 50 20" />
+    <path d="M 980 50 L 980 20 L 950 20" />
+    <path d="M 20 650 L 20 680 L 50 680" />
+    <path d="M 980 650 L 980 680 L 950 680" />
+  </g>
+
+  <!-- Decorative Corner System Text -->
+  <g font-family="monospace" font-size="10" fill="#64748B">
+    <text x="30" y="40">SYS.GOV.PROTOCOL_v3.0.4</text>
+    <text x="970" y="40" text-anchor="end">SYS_TIME: <tspan class="pulse">LIVE_SYNC</tspan></text>
+    <text x="30" y="670">NET: MAINNET // NODES: 4</text>
+    <text x="970" y="670" text-anchor="end">STATUS: <tspan class="blink">PROCESSING_LOOP</tspan></text>
+  </g>
+
+  <!-- ================= DATA STREAMS / ROUTING ================= -->
+  <!-- Proposal to Consensus (Sidebar Color) -->
+  <path class="stream" d="M 500 100 V 240" stroke="var(--sidebar-primary, #C79633)" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-sidebar)" />
+  
+  <!-- Consensus to Next Block -->
+  <path class="stream" d="M 500 450 V 590" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#arrow-sidebar)" />
+
+  <!-- Node Merge Lines (Primary Color) -->
+  <g class="stream" stroke="var(--primary, #8E3B20)" stroke-width="1.5" stroke-dasharray="6 4" fill="none">
+    <path d="M 300 150 H 350 V 350 H 405" marker-end="url(#arrow-primary)" />
+    <path d="M 700 150 H 650 V 350 H 595" marker-end="url(#arrow-primary)" />
+    <path d="M 300 550 H 350 V 350 H 405" marker-end="url(#arrow-primary)" />
+    <path d="M 700 550 H 650 V 350 H 595" marker-end="url(#arrow-primary)" />
+  </g>
+
+  <!-- Router/Merge Junction Dots -->
+  <rect x="347" y="347" width="6" height="6" fill="var(--sidebar-primary, #C79633)" class="pulse" />
+  <rect x="647" y="347" width="6" height="6" fill="var(--sidebar-primary, #C79633)" class="pulse" />
+
+  <!-- ================= ANIMATED DATA PACKETS ================= -->
+  <!-- Proposal Packet -->
+  <circle r="4" fill="var(--sidebar-primary, #C79633)" filter="url(#glow-sidebar)">
+    <animateMotion dur="2s" repeatCount="indefinite">
+      <mpath href="#route-prop"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="1;0" keyTimes="0;1" dur="2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Top Left Packets -->
+  <g fill="var(--primary, #8E3B20)" filter="url(#glow-primary)">
+    <circle r="3">
+      <animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#route-tl"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <circle r="3">
+      <animateMotion dur="2.5s" begin="1.25s" repeatCount="indefinite"><mpath href="#route-tl"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.5s" begin="1.25s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Top Right Packets -->
+    <circle r="3">
+      <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#route-tr"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle r="3">
+      <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#route-tr"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.2s" begin="1.1s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Bottom Left Packets -->
+    <circle r="3">
+      <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#route-bl"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Bottom Right Packets -->
+    <circle r="3">
+      <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#route-br"/></animateMotion>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- ================= TOP: PROPOSAL BLOCK ================= -->
+  <g>
+    <path d="M 400 50 L 410 40 L 590 40 L 600 50 L 600 90 L 590 100 L 410 100 L 400 90 Z" stroke="var(--sidebar-primary, #C79633)" stroke-width="1" fill="#0F172A" opacity="0.8" />
+    <path d="M 400 50 L 410 40 L 590 40 L 600 50 L 600 90 L 590 100 L 410 100 L 400 90 Z" stroke="var(--sidebar-primary, #C79633)" stroke-width="1" fill="none" class="pulse" />
+    
+    <text x="500" y="60" font-family="monospace" font-size="12" fill="var(--sidebar-primary, #C79633)" text-anchor="middle" font-weight="bold">PROPOSAL_#42</text>
+    <text x="500" y="75" font-family="monospace" font-size="10" fill="#FFFFFF" text-anchor="middle">"FEE_TIER_UPDATE"</text>
+    <text x="500" y="90" font-family="monospace" font-size="10" fill="var(--primary, #8E3B20)" text-anchor="middle" class="blink">> BROADCASTING...</text>
+  </g>
+
+  <!-- ================= BOTTOM: NEXT BLOCK ================= -->
+  <g>
+    <path d="M 400 610 L 410 600 L 590 600 L 600 610 L 600 650 L 590 660 L 410 660 L 400 650 Z" stroke="#64748B" stroke-width="1" stroke-dasharray="4 2" fill="#0F172A" opacity="0.8" />
+    <path class="stream-reverse" d="M 400 610 L 410 600 L 590 600 L 600 610 L 600 650 L 590 660 L 410 660 L 400 650 Z" stroke="#64748B" stroke-width="1" stroke-dasharray="4 2" fill="none" />
+    
+    <text x="500" y="630" font-family="monospace" font-size="12" fill="#A0AAB5" text-anchor="middle" font-weight="bold">BLOCK_18493</text>
+    <text x="500" y="648" font-family="monospace" font-size="10" fill="var(--sidebar-primary, #C79633)" text-anchor="middle" class="pulse">AWAITING_STATE_ROOT...</text>
+  </g>
+
+  <!-- ================= VOTING NODES ================= -->
+  
+  <!-- Node 0x1 -->
+  <g transform="translate(100, 100)">
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="#020617" opacity="0.9" />
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="none" />
+    
+    <text x="20" y="30" font-family="monospace" font-size="14" fill="var(--primary, #8E3B20)" font-weight="bold">NODE_0x1</text>
+    <text x="145" y="30" font-family="monospace" font-size="10" fill="var(--sidebar-primary, #C79633)" class="blink">[SYNC]</text>
+    <line x1="20" y1="40" x2="180" y2="40" stroke="#1E293B" stroke-width="1" />
+    <text x="20" y="55" font-family="monospace" font-size="11" fill="#A0AAB5">SIG: 0x8a...3f9</text>
+    <text x="20" y="70" font-family="monospace" font-size="11" fill="#A0AAB5">VP: 14.2M VOTE</text>
+    <text x="20" y="87" font-family="monospace" font-size="12" fill="var(--primary, #8E3B20)" filter="url(#glow-primary)">> CONFIRM</text>
+  </g>
+
+  <!-- Node 0x2 -->
+  <g transform="translate(700, 100)">
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="#020617" opacity="0.9" />
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="none" />
+    
+    <text x="20" y="30" font-family="monospace" font-size="14" fill="var(--primary, #8E3B20)" font-weight="bold">NODE_0x2</text>
+    <text x="145" y="30" font-family="monospace" font-size="10" fill="var(--sidebar-primary, #C79633)" class="blink">[SYNC]</text>
+    <line x1="20" y1="40" x2="180" y2="40" stroke="#1E293B" stroke-width="1" />
+    <text x="20" y="55" font-family="monospace" font-size="11" fill="#A0AAB5">SIG: 0x9b...1c2</text>
+    <text x="20" y="70" font-family="monospace" font-size="11" fill="#A0AAB5">VP: 22.8M VOTE</text>
+    <text x="20" y="87" font-family="monospace" font-size="12" fill="var(--primary, #8E3B20)" filter="url(#glow-primary)">> CONFIRM</text>
+  </g>
+
+  <!-- Node 0x3 -->
+  <g transform="translate(100, 500)">
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="#020617" opacity="0.9" />
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="none" />
+    
+    <text x="20" y="30" font-family="monospace" font-size="14" fill="var(--primary, #8E3B20)" font-weight="bold">NODE_0x3</text>
+    <text x="145" y="30" font-family="monospace" font-size="10" fill="var(--sidebar-primary, #C79633)" class="blink">[SYNC]</text>
+    <line x1="20" y1="40" x2="180" y2="40" stroke="#1E293B" stroke-width="1" />
+    <text x="20" y="55" font-family="monospace" font-size="11" fill="#A0AAB5">SIG: 0x2c...4d8</text>
+    <text x="20" y="70" font-family="monospace" font-size="11" fill="#A0AAB5">VP:  9.5M VOTE</text>
+    <text x="20" y="87" font-family="monospace" font-size="12" fill="var(--primary, #8E3B20)" filter="url(#glow-primary)">> CONFIRM</text>
+  </g>
+
+  <!-- Node 0x4 -->
+  <g transform="translate(700, 500)">
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="#020617" opacity="0.9" />
+    <path d="M 0 10 L 10 0 L 190 0 L 200 10 L 200 90 L 190 100 L 10 100 L 0 90 Z" stroke="#334155" stroke-width="1.5" fill="none" />
+    
+    <text x="20" y="30" font-family="monospace" font-size="14" fill="var(--primary, #8E3B20)" font-weight="bold">NODE_0x4</text>
+    <text x="145" y="30" font-family="monospace" font-size="10" fill="var(--sidebar-primary, #C79633)" class="blink">[SYNC]</text>
+    <line x1="20" y1="40" x2="180" y2="40" stroke="#1E293B" stroke-width="1" />
+    <text x="20" y="55" font-family="monospace" font-size="11" fill="#A0AAB5">SIG: 0x4f...9e1</text>
+    <text x="20" y="70" font-family="monospace" font-size="11" fill="#A0AAB5">VP: 31.0M VOTE</text>
+    <text x="20" y="87" font-family="monospace" font-size="12" fill="var(--primary, #8E3B20)" filter="url(#glow-primary)">> CONFIRM</text>
+  </g>
+
+  <!-- ================= CENTER: CONSENSUS ENGINE ================= -->
+  <g>
+    <!-- Background blocking -->
+    <polygon points="500,250 586.6,300 586.6,400 500,450 413.4,400 413.4,300" fill="#020617" opacity="0.95" />
+
+    <!-- Outer Tech Hexagon (Rotating) -->
+    <polygon points="500,250 586.6,300 586.6,400 500,450 413.4,400 413.4,300" stroke="var(--sidebar-primary, #C79633)" stroke-width="1" stroke-dasharray="8 4" fill="none" opacity="0.7">
+      <animateTransform attributeName="transform" type="rotate" from="0 500 350" to="360 500 350" dur="20s" repeatCount="indefinite" />
+    </polygon>
+    
+    <!-- Inner Core Hexagon (Glowing & Pulsing) -->
+    <polygon points="500,265 573.6,307.5 573.6,392.5 500,435 426.4,392.5 426.4,307.5" stroke="var(--primary, #8E3B20)" stroke-width="2" fill="none" filter="url(#glow-primary)">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
+    </polygon>
+
+    <!-- Terminal Details -->
+    <path d="M 495 262 L 505 262" stroke="#FFFFFF" stroke-width="2" />
+    <path d="M 495 438 L 505 438" stroke="#FFFFFF" stroke-width="2" />
+    
+    <!-- Center Typography -->
+    <text x="500" y="325" font-family="monospace" font-size="18" fill="var(--primary, #8E3B20)" text-anchor="middle" font-weight="bold" filter="url(#glow-primary)">[ CONSENSUS ]</text>
+    <text x="500" y="348" font-family="monospace" font-size="14" fill="#FFFFFF" text-anchor="middle" class="pulse">CALCULATING...</text>
+    <text x="500" y="368" font-family="monospace" font-size="11" fill="#A0AAB5" text-anchor="middle">STATE: <tspan class="blink">GATHERING</tspan></text>
+    
+    <!-- Progress Bar (Looping) -->
+    <rect x="440" y="385" width="120" height="4" fill="#1E293B" rx="2" />
+    <rect x="440" y="385" width="0" height="4" fill="var(--primary, #8E3B20)" filter="url(#glow-primary)" rx="2">
+      <animate attributeName="width" values="0;120;120" keyTimes="0;0.8;1" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="1;1;0" keyTimes="0;0.8;1" dur="3s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>

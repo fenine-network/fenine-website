@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" width="100%" height="100%">
+  <defs>
+    <!-- Mask radial yang sangat halus untuk memudarkan elemen background -->
+    <radialGradient id="fade-elegant" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="20%" stop-color="white" stop-opacity="1" />
+      <stop offset="100%" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glow yang lebih lembut untuk kesan elegan -->
+    <filter id="glow-elegant" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Pattern Diagonal Grid Halus -->
+    <pattern id="diag-grid" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="30" stroke="currentColor" stroke-opacity="0.03" stroke-width="0.5" />
+      <line x1="0" y1="0" x2="30" y2="0" stroke="currentColor" stroke-opacity="0.03" stroke-width="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- 
+    =========================================
+    ELEGANT BACKGROUND (Diagonal Grid & Arcs) 
+    =========================================
+  -->
+  <rect width="100%" height="100%" fill="url(#diag-grid)" mask="url(#fade-elegant)" />
+
+  <g mask="url(#fade-elegant)">
+    <!-- Sweeping Bezier Curves -->
+    <path d="M 50 650 Q 300 450 750 50" stroke="currentColor" stroke-opacity="0.08" stroke-width="1" fill="none" />
+    <path d="M 0 550 Q 400 350 800 -50" stroke="currentColor" stroke-opacity="0.04" stroke-width="0.5" fill="none" />
+    <path d="M 150 700 Q 450 300 700 150" stroke="currentColor" stroke-opacity="0.05" stroke-width="1" fill="none" stroke-dasharray="4 6" />
+
+    <!-- Concentric Rings / Ripples dari titik asal ledakan -->
+    <circle cx="180" cy="450" r="100" stroke="currentColor" stroke-opacity="0.06" stroke-width="1" fill="none" />
+    <circle cx="180" cy="450" r="220" stroke="currentColor" stroke-opacity="0.04" stroke-width="0.5" fill="none" />
+    <circle cx="180" cy="450" r="350" stroke="currentColor" stroke-opacity="0.03" stroke-width="1" fill="none" stroke-dasharray="1 8" />
+    <circle cx="180" cy="450" r="500" stroke="currentColor" stroke-opacity="0.02" stroke-width="0.5" fill="none" />
+  </g>
+
+  <!-- 
+    =========================================
+    GEOMETRIC BURST (Refined & Minimalist)
+    =========================================
+  -->
+  <g fill="var(--primary, currentColor)" stroke="var(--primary, currentColor)">
+    
+    <!-- THE ORIGIN (Kiri Bawah - Presisi Tinggi) -->
+    <rect x="160" y="460" width="8" height="8" fill-opacity="0.9" />
+    <rect x="180" y="440" width="12" height="12" fill-opacity="0.7" />
+    <rect x="145" y="435" width="10" height="10" fill-opacity="0.4" />
+    <rect x="195" y="475" width="6" height="6" fill-opacity="0.5" />
+    <rect x="200" y="415" width="18" height="18" fill-opacity="0.8" />
+    <rect x="225" y="445" width="14" height="14" fill-opacity="0.6" />
+
+    <!-- Delicate Wireframes Origin -->
+    <rect x="175" y="435" width="22" height="22" fill="none" stroke-width="0.5" stroke-opacity="0.5" />
+    <rect x="215" y="405" width="15" height="15" fill="none" stroke-width="0.5" stroke-opacity="0.8" />
+
+    <!-- THE ASCENSION (Tengah - Proporsi Dinamis) -->
+    <rect x="250" y="380" width="24" height="24" fill-opacity="0.85" />
+    <rect x="285" y="345" width="32" height="32" fill-opacity="1.0" filter="url(#glow-elegant)" />
+    <rect x="240" y="330" width="16" height="16" fill-opacity="0.5" />
+    <rect x="300" y="395" width="18" height="18" fill-opacity="0.4" />
+    <rect x="330" y="310" width="28" height="28" fill-opacity="0.7" />
+    <rect x="365" y="350" width="20" height="20" fill-opacity="0.6" />
+    <rect x="375" y="270" width="36" height="36" fill-opacity="0.9" />
+
+    <!-- Floating Wireframes Tengah -->
+    <rect x="275" y="335" width="50" height="50" fill="none" stroke-width="0.5" stroke-opacity="0.4" />
+    <rect x="360" y="260" width="45" height="45" fill="none" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.5" />
+
+    <!-- THE EXPANSION (Kanan Atas - Transparan & Megah) -->
+    <rect x="430" y="240" width="45" height="45" fill-opacity="0.8" />
+    <rect x="480" y="280" width="25" height="25" fill-opacity="0.4" />
+    <rect x="480" y="150" width="60" height="60" fill-opacity="1.0" filter="url(#glow-elegant)" />
+    <rect x="550" y="200" width="40" height="40" fill-opacity="0.7" />
+    <rect x="570" y="110" width="55" height="55" fill-opacity="0.9" />
+    <rect x="630" y="160" width="30" height="30" fill-opacity="0.5" />
+    <rect x="640" y="90" width="25" height="25" fill-opacity="0.3" />
+    <rect x="520" y="90" width="35" height="35" fill-opacity="0.6" />
+
+    <!-- Trailing Elegant Blocks -->
+    <rect x="420" y="140" width="20" height="20" fill-opacity="0.3" />
+    <rect x="690" y="130" width="15" height="15" fill-opacity="0.4" />
+    <rect x="610" y="50" width="18" height="18" fill-opacity="0.2" />
+
+    <!-- Majestic Wireframes Kanan Atas -->
+    <rect x="470" y="140" width="80" height="80" fill="none" stroke-width="0.5" stroke-opacity="0.6" />
+    <rect x="560" y="100" width="75" height="75" fill="none" stroke-width="1" stroke-opacity="0.3" />
+    <rect x="520" y="205" width="50" height="50" fill="none" stroke-width="0.5" stroke-dasharray="4 6" stroke-opacity="0.5" />
+
+    <!-- 
+      =========================================
+      ELEGANT ACCENTS (Diamonds & Fine Crosses)
+      =========================================
+    -->
+    <!-- Floating Diamonds (Rotated Squares) -->
+    <rect x="220" y="380" width="6" height="6" fill-opacity="0.6" transform="rotate(45 223 383)" />
+    <rect x="360" y="420" width="8" height="8" fill-opacity="0.4" transform="rotate(45 364 424)" />
+    <rect x="460" y="200" width="10" height="10" fill-opacity="0.7" transform="rotate(45 465 205)" />
+    <rect x="600" y="250" width="6" height="6" fill-opacity="0.3" transform="rotate(45 603 253)" />
+
+    <g stroke-opacity="0.6" stroke-width="1">
+      <!-- Fine Crosshair 1 -->
+      <line x1="315" y1="361" x2="325" y2="361" />
+      <line x1="320" y1="356" x2="320" y2="366" />
+      
+      <!-- Fine Crosshair 2 -->
+      <line x1="515" y1="180" x2="525" y2="180" />
+      <line x1="520" y1="175" x2="520" y2="185" />
+    </g>
+  </g>
+</svg>

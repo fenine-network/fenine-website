@@ -29,7 +29,14 @@ yarn-error.log*
 pnpm-debug.log*
 
 # env files
+.env
 .env*.local
+
+# local MCP config
+.mcp.json
+
+# local sqlite db
+/data/
 
 # typescript
 *.tsbuildinfo
